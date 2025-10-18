@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lời Chúc 20/10 - Trang Mở Đầu</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom right, #ffe6f0, #ffcce0); /* Nền trắng hồng */
+            overflow: hidden; /* Ẩn các vật thể rơi ra ngoài */
+            position: relative;
+        }
+
+        /* Hiệu ứng vật thể rơi */
+        .falling-item {
+            position: absolute;
+            top: -50px; /* Bắt đầu từ trên cùng */
+            font-size: 24px;
+            opacity: 0.8;
+            animation: fall linear infinite;
+            z-index: 10;
+        }
+
+        /* Lá thư */
+        .letter {
+            content: '✉️';
+            color: #fff;
+            background: #ff99cc;
+            padding: 5px 8px;
+            border-radius: 3px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+
+        /* Hộp quà */
+        .gift {
+            content: '🎁';
+        }
+
+        /* Keyframes cho hiệu ứng rơi */
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Nút Mở thư */
+        #openButton {
+            display: none; /* Ban đầu ẩn */
+            font-size: 28px;
+            padding: 15px 30px;
+            background-color: #ff66a3;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 20;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        #openButton:hover {
+            background-color: #ff3385;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <a id="openButton" href="chucmung.html">Mở thư nèe</a>
+
+    <script>
+        const body = document.body;
+        const items = ['✉️', '🎁'];
+
+        // Hàm tạo vật thể rơi
+        function createFallingItem() {
+            const item = document.createElement('div');
+            const itemType = items[Math.floor(Math.random() * items.length)];
+            item.innerHTML = itemType;
+            item.classList.add('falling-item');
+
+            if (itemType === '✉️') {
+                item.classList.add('letter');
+            } else {
+                item.classList.add('gift');
+            }
+
+            // Vị trí ngang ngẫu nhiên
+            item.style.left = `${Math.random() * 100}vw`;
+
+            // Tốc độ và thời gian rơi ngẫu nhiên
+            const duration = Math.random() * 5 + 5; // 5 đến 10 giây
+            item.style.animationDuration = `${duration}s`;
+
+            // Độ trôi xiên/chéo ngẫu nhiên (sử dụng transform: translateX)
+            const drift = Math.random() * 40 - 20; // -20vw đến 20vw
+            item.style.animationName = 'fall';
+            item.style.setProperty('--drift', `${drift}vw`);
+            
+            // Thêm style cho animation để có hướng rơi xiên/chéo
+             item.style.animation = `fall ${duration}s linear infinite`;
+
+            // Random delay
+            item.style.animationDelay = `-${Math.random() * 10}s`;
+
+            body.appendChild(item);
+
+            // Xóa sau khi rơi hết để tránh quá tải
+            setTimeout(() => {
+                item.remove();
+            }, duration * 1000 + 1000);
+        }
+
+        // Tạo vật thể rơi liên tục
+        const intervalId = setInterval(createFallingItem, 500);
+
+        // Hiển thị nút "Mở thư nèe" sau 2 giây
+        setTimeout(() => {
+            clearInterval(intervalId); // Ngừng tạo vật thể rơi
+            // Hiển thị nút
+            const openButton = document.getElementById('openButton');
+            openButton.style.display = 'block';
+            openButton.style.opacity = '0';
+            
+            // Hiệu ứng mờ dần (fade-in) cho nút
+            let opacity = 0;
+            const fadeInInterval = setInterval(() => {
+                if (opacity < 1) {
+                    opacity += 0.05;
+                    openButton.style.opacity = opacity;
+                } else {
+                    clearInterval(fadeInInterval);
+                }
+            }, 50);
+
+        }, 2000); // 2000 milliseconds = 2 giây
+
+    </script>
+</body>
+</html>

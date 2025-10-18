@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lời Chúc 20/10</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* Lời chúc ở trên */
+            align-items: center;
+            background: linear-gradient(to bottom left, #ffe6f0, #ffcce0); /* Nền trắng hồng */
+            overflow: hidden;
+            position: relative;
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+
+        /* Hiệu ứng trái tim rơi */
+        .falling-heart {
+            position: absolute;
+            top: -30px;
+            font-size: 30px;
+            opacity: 0.8;
+            animation: heartFall linear infinite;
+            z-index: 10;
+        }
+
+        @keyframes heartFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Vùng nội dung chính */
+        .content-container {
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            margin-top: 5vh;
+            max-width: 80%;
+            z-index: 20;
+        }
+
+        /* Ảnh mèo */
+        #catImage {
+            width: 150px;
+            height: auto;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        /* Lời chúc */
+        #wishText {
+            font-size: 1.2em;
+            line-height: 1.6;
+            color: #555;
+            opacity: 0; /* Ban đầu ẩn */
+            transition: opacity 2s ease-in-out;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        /* Cây hoa */
+        .flower-stem {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 0;
+            background-color: green;
+            transition: height 3s ease-in;
+            z-index: 30;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .flower-bud {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -100%);
+            width: 0;
+            height: 0;
+            background-color: red;
+            border-radius: 50%;
+            opacity: 0;
+            transition: all 1.5s ease-in-out 3s; /* Bắt đầu nở sau khi thân cây xong */
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
+        }
+        
+        .flower-bud.show {
+            width: 50px;
+            height: 50px;
+            opacity: 1;
+        }
+        
+        /* Canvas cho pháo hoa (confetti) */
+        #confetti-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 50; /* Pháo hoa trên cùng */
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="content-container">
+        <img id="catImage" src="cat_dance.gif" alt="Mèo nhảy múa" class="animate__animated animate__heartBeat animate__infinite">
+        
+        <p id="wishText">
+            Nhân ngày 20/10, mình muốn gửi đến tất cả các bạn nữ trong lớp những lời chúc thật ý nghĩa và chân thành nhất. Chúc các bạn luôn xinh đẹp, vui vẻ và tràn đầy năng lượng để mỗi ngày đến lớp đều là một ngày rực rỡ nụ cười. Cảm ơn các bạn vì đã luôn mang đến cho lớp mình không khí tươi sáng, ấm áp và đáng nhớ đến vậy. Mong rằng trong hành trình sắp tới, các bạn sẽ luôn tự tin, mạnh mẽ và hạnh phúc, bởi các bạn xứng đáng được yêu thương và trân trọng — không chỉ hôm nay, mà là mọi ngày trong năm. 🌷
+        </p>
+    </div>
+
+    <div id="stem" class="flower-stem">
+        <div id="bud" class="flower-bud"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        const body = document.body;
+        const wishText = document.getElementById('wishText');
+        const stem = document.getElementById('stem');
+        const bud = document.getElementById('bud');
+
+        // Hàm tạo trái tim rơi
+        function createFallingHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.classList.add('falling-heart');
+
+            heart.style.left = `${Math.random() * 100}vw`;
+
+            const duration = Math.random() * 5 + 5;
+            heart.style.animationDuration = `${duration}s`;
+
+            // Độ trôi xiên/chéo ngẫu nhiên
+            const drift = Math.random() * 40 - 20;
+            heart.style.animation = `heartFall ${duration}s linear infinite`;
+
+            heart.style.animationDelay = `-${Math.random() * 10}s`;
+
+            body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000 + 1000);
+        }
+
+        // Tạo trái tim rơi liên tục
+        setInterval(createFallingHeart, 300);
+
+        // Hiển thị lời chúc
+        wishText.style.opacity = '1';
+
+        // Hiệu ứng cây hoa nở sau lời chúc
+        setTimeout(() => {
+            // 1. Thân cây mọc lên
+            stem.style.height = '300px';
+
+            // 2. Bông hoa nở (sau 3 giây thân cây mọc xong)
+            setTimeout(() => {
+                bud.classList.add('show');
+                
+                // 3. Pháo hoa bắn
+                setTimeout(launchConfetti, 1000); // Bắn sau 1 giây hoa nở
+
+            }, 3000); // Chờ 3 giây để thân cây mọc
+        }, 500); // Lời chúc hiện ra sau 0.5s
+
+        // Hàm bắn pháo hoa
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const myConfetti = confetti.create(canvas, {
+                resize: true,
+                usec: false
+            });
+
+            myConfetti({
+                particleCount: 150,
+                spread: 120,
+                origin: { y: 0.6 },
+                colors: ['#ff3385', '#ffe6f0', '#ff0000', '#ffffff'],
+                gravity: 0.8,
+                ticks: 200 // Kéo dài pháo hoa
+            });
+            
+             // Bắn lần 2, sau 0.5s
+             setTimeout(() => {
+                myConfetti({
+                    particleCount: 100,
+                    spread: 80,
+                    origin: { y: 0.7, x: 0.3 },
+                    colors: ['#ff99cc', '#ffff00', '#ffffff'],
+                    gravity: 0.7,
+                    ticks: 150
+                });
+                myConfetti({
+                    particleCount: 100,
+                    spread: 80,
+                    origin: { y: 0.7, x: 0.7 },
+                    colors: ['#ff99cc', '#ffff00', '#ffffff'],
+                    gravity: 0.7,
+                    ticks: 150
+                });
+            }, 500);
+        }
+
+    </script>
+</body>
+</html>
